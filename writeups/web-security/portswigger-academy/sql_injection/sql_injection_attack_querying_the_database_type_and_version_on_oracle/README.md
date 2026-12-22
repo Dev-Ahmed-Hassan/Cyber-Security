@@ -2,7 +2,7 @@
 > **Platform:** PortSwigger Web Security Academy  
 > **Module:** SQL Injection  
 > **Lab:** SQL injection attack, querying the database type and version on Oracle
-> **Lab Link:** https://portswigger.net/web-security/learning-paths/sql-injection/sql-injection-determining-the-number-of-columns-required/sql-injection/union-attacks/lab-determine-number-of-columns  
+> **Lab Link:** https://portswigger.net/web-security/sql-injection/examining-the-database/lab-querying-database-version-oracle
 > **Goal:** Perform a SQL injection UNION attack that returns an additional row containing the version of the Oracle Database.
 
 
