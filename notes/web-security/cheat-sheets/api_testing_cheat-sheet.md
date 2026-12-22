@@ -1,3 +1,78 @@
+# API Testing Cheat-Sheet
+
+First we try to discover the api documentation, if it is leaked somewhere.
+Then we try to find api endpoints exposed within the app. (also search js bundles for hidden endpoints)
+Then we try to enumerate methods of those api endpoints eitehr via manual testing(if OPTIONS blocked) or OPTIONS method
+Find the parameters in 3 ways:
+* inspect the get request on an endpoint, if the site is vulnerable to mass-assignment vulnerability, these parameters will be valid for other methods as well (PATCH)
+* send an empty data object for a vervous error
+* A wordlist list search for hidden optional endpoints
+
+If we found the parameter and current Content-Type blocks those parameters on PATCH or DELETE requests, we should switch the Content-Type to some other method and check. Following is a guide for type switching and syntax
+
+1. application/json
+
+json
+{ "chosen_discount": {"percentage": 0}, "chosen_products": [{"product_id": "1", "quantity": 1}] }
+
+2. application/x-www-form-urlencoded
+Flat key=value pairs, joined with &, nested structures expressed with bracket notation (framework-dependent syntax, but this is the common convention):
+
+chosen_discount[percentage]=0&chosen_products[0][product_id]=1&chosen_products[0][quantity]=1
+
+3. multipart/form-data
+Each field is a separate "part" with its own headers, separated by a boundary string:
+
+Content-Type: multipart/form-data; boundary=----X
+
+------X
+Content-Disposition: form-data; name="chosen_discount[percentage]"
+
+0
+------X
+Content-Disposition: form-data; name="chosen_products[0][product_id]"
+
+1
+------X--
+
+4. application/xml or text/xml
+
+xml
+<checkout>
+  <chosen_discount>
+    <percentage>0</percentage>
+  </chosen_discount>
+  <chosen_products>
+    <product>
+      <product_id>1</product_id>
+      <quantity>1</quantity>
+    </product>
+  </chosen_products>
+</checkout>
+
+5. application/yaml (rarer, but some APIs accept it)
+
+yaml
+chosen_discount:
+  percentage: 0
+chosen_products:
+  - product_id: "1"
+    quantity: 1
+
+6. text/plain
+No defined structure — some poorly-configured endpoints will still try to JSON-parse the body even when the header says text/plain. This is itself a useful test: send valid JSON but declare it as text/plain and see if validation (which may only trigger on the application/json content-type) gets skipped while the parser still accepts it.
+
+Practical testing order: JSON first (baseline), then x-www-form-urlencoded (easiest to hand-craft and very commonly auto-bound by frameworks like Spring/Rails), then multipart, then XML last since it requires the most syntax overhead for the payoff. In Burp, right-click the request body → "Change request body encoding" / "Content type" can auto-convert JSON to form or multipart for you, so you don't have to hand-write the bracket notation each time.
+
+
+
+> Content-Type switching is a block bypass technique not a parameter finding technique.
+
+
+
+
+
+
 # API Testing Methodology
 
 Run top to bottom. Have Burp running, endpoint map from recon on hand.

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-HOST="0a13002a04343cd980e4f4ae00a700cf.web-security-academy.net"
+HOST="0aba00f2033ea15e80b77616001d0076.web-security-academy.net"
 INVALID_USER_MSG="Invalid username or password."
 
 while IFS= read -r username; do
