@@ -28,3 +28,6 @@ WHERE table_schema NOT IN ('pg_catalog', 'information_schema', 'auth', 'storage'
 ```
 
 The above query is the syntax to find a pattern in all the useful tables in one command
+
+
+

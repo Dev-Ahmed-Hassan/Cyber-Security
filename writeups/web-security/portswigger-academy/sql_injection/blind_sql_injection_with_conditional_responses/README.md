@@ -3,6 +3,7 @@
 > **Platform:** PortSwigger Web Security Academy  
 > **Module:** SQL Injection  
 > **Lab:** Blind SQL injection with conditional responses  
+> **Link:** https://portswigger.net/web-security/file-path-traversal/lab-simple
 > **Goal:** Exploit the blind SQL injection vulnerability to determine the password of the `administrator` user and log in to their account.
 
 ---
